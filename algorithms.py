@@ -10,7 +10,16 @@ def sum_divisible_in_range(low: int, high: int, k: int) -> int:
     Target Time Complexity: O(1)
     """
     # TODO (Commit 3): Implement in O(1) time without looping over the range
-    pass
+    if low > high:
+        return 0
+
+    Min = low + ((-low) % k)
+    Max = high - (high % k)
+    if Min > Max:
+        return 0
+
+    Sum = ( Max- Min) // k + 1
+    return Sum * (Min + Max) // 2
 
 
 def find_balance_point(weights: list[int]) -> int:
@@ -29,7 +38,16 @@ def find_balance_point(weights: list[int]) -> int:
     Target Time Complexity: O(n)
     """
     # TODO (Commit 4): Implement in O(n) time (avoid nested loops or slicing sum)
-    pass
+    total = sum(weights)
+    l_sum = 0
+
+    for i, w in enumerate(weights):
+        r_sum = total - l_sum - w
+        if l_sum == r_sum:
+            return i
+        l_sum += w
+
+    return -1
 
 
 def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
@@ -43,4 +61,16 @@ def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
     Target Time Complexity: O(n log n)
     """
     # TODO (Commit 5): Implement in O(n log n) time without checking all pairs
-    pass
+    if len(slots) <= 1:
+        return False
+
+    sorted_slots = sorted(slots)
+    _, prev_end = sorted_slots[0]
+
+    for start, end in sorted_slots[1:]:
+        if start < prev_end:
+            return True
+        if end > prev_end:
+            prev_end = end
+
+    return False

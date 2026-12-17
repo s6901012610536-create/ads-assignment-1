@@ -78,7 +78,7 @@ def snippet_complexities() -> dict[str, str]:
         "snippet_2": "O(log n)",
         "snippet_3": "O(n log n)",
         "snippet_4": "O(n^2)",
-        "snippet_5": "o(n^3)",
+        "snippet_5": "O(n^3)",
     }
 
 
@@ -98,7 +98,7 @@ def big_o_witness() -> tuple[float, int]:
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    return (56, 1)
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -109,7 +109,7 @@ def big_omega_witness() -> tuple[float, int]:
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    return (3, 4)
 
 
 def big_theta_witness() -> tuple[float, float, int]:
@@ -120,7 +120,7 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    return (5, 1, 6)
 
 
 def _print_personalized_equations() -> None:
