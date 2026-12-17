@@ -36,16 +36,16 @@ def get_student_params(student_id: str) -> dict[str, int]:
 #   "O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)", "O(n^3)", "O(2^n)"
 #
 # snippet_1:
-#     total = 0
-#     for i in range(n):
-#         for j in range(200):
-#             total += i + j
-#
+#     total = 0                 
+#     for i in range(n):        
+#         for j in range(200):  
+#             total += i + j    
+#   
 # snippet_2:
-#     k = 1
-#     steps = 0
+#     k = 1             
+#     steps = 0         
 #     while k < n:
-#         k *= 3
+#         k *= 3        
 #         steps += 1
 #
 # snippet_3:
@@ -74,11 +74,11 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "o(n^3)",
     }
 
 
